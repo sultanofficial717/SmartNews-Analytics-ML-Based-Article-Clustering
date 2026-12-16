@@ -351,6 +351,7 @@ def train_clustering_pipeline(n_clusters=5):
         'labels': kmeans_labels_tfidf,
         'scores': kmeans_scores_tfidf
     }
+<<<<<<< HEAD
     plot_path_tfidf = STATIC_DIR / 'kmeans_plot_tfidf.png'
     generate_cluster_plot(X_lsa_tfidf, kmeans_labels_tfidf, plot_path_tfidf, title='K-Means Clustering (LSA+TF-IDF)')
     # Hierarchical
@@ -364,6 +365,24 @@ def train_clustering_pipeline(n_clusters=5):
         'centroids': hier_centroids_tfidf,
         'labels': hier_labels_tfidf,
         'scores': hier_scores_tfidf
+=======
+    
+    # Generate Visualization
+    plot_path = STATIC_DIR / 'cluster_plot.png'
+    generate_cluster_plot(X, kmeans_labels, plot_path)
+
+    # Step 4b: Apply Hierarchical
+    print(f"\n🎯 Applying Hierarchical clustering with {n_clusters} clusters...")
+    hier_labels, hier_model = apply_hierarchical(X, n_clusters=n_clusters)
+    hier_keywords = extract_top_keywords(X, feature_names, hier_labels, n_keywords=10)
+    hier_centroids = compute_centroids(X, hier_labels)
+
+    models_data['hierarchical'] = {
+        'model': hier_model,
+        'keywords': hier_keywords,
+        'centroids': hier_centroids,
+        'labels': hier_labels
+>>>>>>> origin/temp
     }
 
     # --- Embedding Model ---

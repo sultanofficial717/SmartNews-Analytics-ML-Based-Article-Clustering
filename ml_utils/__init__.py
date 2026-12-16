@@ -8,8 +8,11 @@ from .clustering import (
     extract_top_keywords,
     compute_centroids,
     reduce_dimensions,
+<<<<<<< HEAD
     tune_lsa_kmeans,
     analyze_silhouette_scores
+=======
+>>>>>>> origin/temp
 )
 from .predictor import NewsClusterPredictor
 from .embeddings import OpenRouterEmbeddingGenerator
@@ -23,6 +26,5 @@ __all__ = [
     'compute_centroids',
     'reduce_dimensions',
     'NewsClusterPredictor',
-    'OpenRouterEmbeddingGenerator'
-    'NewsClusterPredictor'
+    'OpenRouterEmbeddingGenerator',
 ]
