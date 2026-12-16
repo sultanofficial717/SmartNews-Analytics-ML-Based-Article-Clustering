@@ -76,11 +76,7 @@ def predict_cluster(text, model_type='kmeans'):
         vectorizer = predictor_data['vectorizer']
         lsa_model = predictor_data.get('lsa_model')
         
-<<<<<<< HEAD
         # Transform text to vector
-=======
-        # Vectorize the processed text
->>>>>>> origin/temp
         text_vector = vectorizer.transform([processed_text]).toarray()
         
         # Apply LSA if available
@@ -679,7 +675,6 @@ HTML_TEMPLATE = '''
                     </div>
                 {% endif %}
 
-<<<<<<< HEAD
                 <div class="sidebar-header" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
                     <i class="fas fa-project-diagram"></i> Cluster Visualization
                 </div>
@@ -704,50 +699,6 @@ HTML_TEMPLATE = '''
                 </div>
                 <div style="text-align: center; font-size: 0.75rem; color: var(--text-muted); margin-top: 5px;">
                     Click image to enlarge
-=======
-        <!-- Main Prediction Card -->
-        <div class="main-card">
-            <h2 class="section-title"><i class="fas fa-magic"></i> Predict Article Cluster</h2>
-            
-            <div class="form-group">
-                <label for="model-select">Select Clustering Model</label>
-                <select id="model-select">
-                    <option value="kmeans">K-Means (Default)</option>
-                    <option value="hierarchical">Hierarchical Clustering</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="article-input">Enter News Article Text</label>
-                <textarea 
-                    id="article-input" 
-                    placeholder="Paste your news article here... (minimum 10 characters)"
-                    rows="6"></textarea>
-                <div class="char-count"><span id="char-counter">0</span> / 5000 characters</div>
-            </div>
-
-            <div class="button-group">
-                <button id="predict-btn" class="btn btn-primary" {{ 'disabled' if not model_loaded }}>
-                    <i class="fas fa-paper-plane"></i> Predict Cluster
-                </button>
-                <button id="clear-btn" class="btn btn-secondary">
-                    <i class="fas fa-times"></i> Clear
-                </button>
-                <button id="details-btn" class="btn btn-tertiary" {{ 'disabled' if not model_loaded }}>
-                    <i class="fas fa-chart-pie"></i> Model Details
-                </button>
-            </div>
-
-            <!-- Sample Texts -->
-            <div class="sample-section">
-                <h4><i class="fas fa-star"></i> Try Sample Texts</h4>
-                <div class="sample-buttons">
-                    <button class="sample-btn" data-sample="tech">Technology</button>
-                    <button class="sample-btn" data-sample="sports">Sports</button>
-                    <button class="sample-btn" data-sample="science">Science</button>
-                    <button class="sample-btn" data-sample="politics">Politics</button>
-                    <button class="sample-btn" data-sample="space">Space</button>
->>>>>>> origin/temp
                 </div>
             </div>
         </aside>
