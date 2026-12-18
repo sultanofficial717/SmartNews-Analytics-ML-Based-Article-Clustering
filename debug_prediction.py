@@ -21,7 +21,7 @@ def debug_prediction(text):
     keywords = kmeans_data['keywords']
 
     print(f"\nInput Text: '{text}'")
-    processed_text = preprocess_text(text)
+processed_text = predictor_data['preprocessor'].preprocess(text)
     print(f"Processed Text: '{processed_text}'")
 
     text_vector = vectorizer.transform([processed_text]).toarray()
