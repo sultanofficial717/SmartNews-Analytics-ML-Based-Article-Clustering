@@ -413,7 +413,7 @@ def train_clustering_pipeline(n_clusters=5):
 
     # Step 6: Save model
     print("\n[SAVE] Saving models...")
-    save_model(models_data, vectorizer, preprocessor, None)
+    save_model(models_data, vectorizer, preprocessor, lsa_model_tfidf)
 
     # Add K-Means cluster labels to dataframe (default, from LSA+TFIDF)
     df['cluster'] = models_data['lsa_tfidf']['kmeans']['labels']
