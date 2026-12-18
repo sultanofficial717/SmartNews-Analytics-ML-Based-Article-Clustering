@@ -18,7 +18,7 @@ def extract_tfidf_features(documents, max_features=1000, ngram_range=(1, 2)):
         max_features=max_features,
         max_df=0.8,      # remove too common words
         min_df=5,        # remove rare noise
-        ngram_range=(1,2), # capture phrases
+        ngram_range=ngram_range,
         sublinear_tf=True
     )
 
