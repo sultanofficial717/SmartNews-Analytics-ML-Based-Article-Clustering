@@ -14,4 +14,5 @@ try:
     print("dotenv imported")
 except Exception as e:
     print(f"Error: {e}")
+    sys.exit(1)
 print("Finished test script")
