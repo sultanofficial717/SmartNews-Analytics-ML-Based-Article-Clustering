@@ -2,7 +2,6 @@ import sys
 import os
 import pickle
 import numpy as np
-from run_app import preprocess_text
 
 # Add current directory to path
 sys.path.append(os.getcwd())
@@ -16,12 +15,13 @@ def debug_prediction(text):
 
     vectorizer = predictor_data['vectorizer']
     models_data = predictor_data['models']
+    models_data = models_data.get('lsa_tfidf', models_data)
     kmeans_data = models_data['kmeans']
     model = kmeans_data['model']
     keywords = kmeans_data['keywords']
 
     print(f"\nInput Text: '{text}'")
-processed_text = predictor_data['preprocessor'].preprocess(text)
+    processed_text = predictor_data['preprocessor'].preprocess(text)
     print(f"Processed Text: '{processed_text}'")
 
     text_vector = vectorizer.transform([processed_text]).toarray()

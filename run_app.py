@@ -94,6 +94,10 @@ def predict_cluster(text, model_type='kmeans'):
                      'keywords': predictor_data.get('cluster_keywords', {})
                  }
              }
+
+        # Current models are grouped by feature representation; prediction
+        # uses the TF-IDF representation because this path uses its vectorizer.
+        models_data = models_data.get('lsa_tfidf', models_data)
         
         if model_type not in models_data:
             model_type = 'kmeans'
